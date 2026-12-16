@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Pedido.Presentation.API</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\Pedido.Application.API.csproj" />
+    <ProjectReference Include="..\Infrastructure\Pedido.Infrastructure.API.csproj" />
+    <ProjectReference Include="..\Domain\Pedido.Domain.API.csproj" />
+  </ItemGroup>
+
+</Project>

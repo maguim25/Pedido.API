@@ -1,0 +1,30 @@
+@Presentation_HostAddress = http://localhost:5000
+
+### Iniciar pedido
+POST {{Presentation_HostAddress}}/pedidos
+Accept: application/json
+
+### Listar pedidos
+GET {{Presentation_HostAddress}}/pedidos
+Accept: application/json
+
+### Listar pedidos abertos
+GET {{Presentation_HostAddress}}/pedidos?status=Aberto
+Accept: application/json
+
+### Adicionar produto
+POST {{Presentation_HostAddress}}/pedidos/{{pedidoId}}/produtos
+Content-Type: application/json
+Accept: application/json
+
+{
+  "descricao": "Café especial"
+}
+
+### Remover produto
+DELETE {{Presentation_HostAddress}}/pedidos/{{pedidoId}}/produtos/{{produtoId}}
+Accept: application/json
+
+### Fechar pedido
+POST {{Presentation_HostAddress}}/pedidos/{{pedidoId}}/fechar
+Accept: application/json
