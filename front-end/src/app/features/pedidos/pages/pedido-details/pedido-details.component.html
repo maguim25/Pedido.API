@@ -1,0 +1,47 @@
+<a matButton routerLink="/pedidos">
+  <mat-icon>arrow_back</mat-icon>
+  Voltar à listagem
+</a>
+@if (estado.loading$ | async) {
+  <app-loading />
+} @else if (estado.erroConsulta$ | async; as erro) {
+  <app-empty-state [texto]="erro" [erro]="true">
+    <button matButton (click)="recarregar()">Tentar novamente</button>
+  </app-empty-state>
+} @else if (estado.pedidoSelecionado$ | async; as pedido) {
+  @let ocupado = (estado.processing$ | async) === true;
+  @let bloqueado = ocupado || pedido.status === 'Fechado';
+  <div class="heading">
+    <h1>Pedido {{ pedido.id }}</h1>
+    <app-pedido-status [status]="pedido.status" />
+    <button matButton="filled" [disabled]="bloqueado" (click)="confirmar(pedido.id)">
+      <mat-icon>task_alt</mat-icon>
+      Fechar pedido
+    </button>
+  </div>
+  @if (ocupado) {
+    <mat-progress-bar mode="indeterminate" aria-label="Atualizando pedido" />
+  }
+  <mat-card appearance="outlined">
+    <h2 class="bar">Adicionar produto</h2>
+    <app-produto-form
+      #form
+      [bloqueado]="bloqueado"
+      (adicionar)="adicionar(pedido.id, $event, form)"
+    />
+  </mat-card>
+  <mat-card appearance="outlined">
+    <h2 class="bar">Produtos ({{ pedido.produtos.length }})</h2>
+    @if (pedido.produtos.length) {
+      <app-produto-table
+        [produtos]="pedido.produtos"
+        [bloqueado]="bloqueado"
+        (remover)="confirmar(pedido.id, $event)"
+      />
+    } @else {
+      <app-empty-state texto="Nenhum produto adicionado." />
+    }
+  </mat-card>
+} @else {
+  <app-empty-state texto="Pedido não encontrado." />
+}

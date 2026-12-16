@@ -1,0 +1,52 @@
+@let ocupado = (estado.processing$ | async) === true;
+<div class="heading">
+  <div>
+    <h1>Gerenciamento de pedidos</h1>
+    <p>Consulte e gerencie os pedidos da loja.</p>
+  </div>
+  <button
+    matButton="filled"
+    (click)="iniciar()"
+    [disabled]="ocupado || (estado.loading$ | async) === true"
+  >
+    <mat-icon>add</mat-icon>
+    {{ ocupado ? 'Criando…' : 'Novo pedido' }}
+  </button>
+</div>
+<div class="metrics">
+  @for (item of estado.indicadores$ | async; track item.nome) {
+    <mat-card class="metric" appearance="outlined">
+      <mat-icon>{{ item.icone }}</mat-icon>
+      <div>
+        {{ item.nome }}
+        <strong>{{ item.valor ?? '—' }}</strong>
+      </div>
+    </mat-card>
+  }
+</div>
+<mat-card appearance="outlined">
+  <div class="bar">
+    <h2>Lista de pedidos</h2>
+    <app-pedido-filter
+      [ocupado]="ocupado"
+      [atual]="estado.statusFiltro$ | async"
+      (alterado)="estado.filtrar($event)"
+    />
+  </div>
+  @if (ocupado) {
+    <mat-progress-bar mode="indeterminate" aria-label="Criando pedido" />
+  }
+  @if (estado.loading$ | async) {
+    <app-loading />
+  } @else if (estado.erroConsulta$ | async; as erro) {
+    <app-empty-state [texto]="erro" [erro]="true">
+      <button matButton (click)="estado.listar()">Tentar novamente</button>
+    </app-empty-state>
+  } @else if (estado.pedidos$ | async; as pedidos) {
+    @if (pedidos.length) {
+      <app-pedido-table [pedidos]="pedidos" (visualizar)="abrir($event)" />
+    } @else {
+      <app-empty-state texto="Nenhum pedido encontrado." />
+    }
+  }
+</mat-card>

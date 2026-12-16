@@ -1,0 +1,40 @@
+@use '@angular/material' as mat;
+html {
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: Inter,
+      density: 0,
+    )
+  );
+  --mat-sys-primary: var(--blue);
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 9px,
+      filled-container-height: 44px,
+      filled-label-text-weight: 600,
+    )
+  );
+  @include mat.card-overrides(
+    (
+      outlined-container-color: white,
+      outlined-outline-color: var(--line),
+      outlined-container-shape: 14px,
+    )
+  );
+  @include mat.table-overrides(
+    (
+      background-color: white,
+      header-headline-color: var(--muted),
+      row-item-label-text-color: var(--ink),
+      row-item-outline-color: var(--line),
+    )
+  );
+  @include mat.button-toggle-overrides(
+    (
+      selected-state-background-color: var(--blue-bg),
+      selected-state-text-color: var(--blue),
+      height: 38px,
+    )
+  );
+}

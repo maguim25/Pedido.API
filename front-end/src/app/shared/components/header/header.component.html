@@ -1,0 +1,14 @@
+<mat-toolbar role="banner">
+  <button matIconButton aria-label="Alternar menu" (click)="alternar.emit()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <nav aria-label="Caminho de navegação">
+    <a routerLink="/pedidos">Pedidos</a>
+    @if (url | async; as path) {
+      @if (path.split('?')[0] !== '/pedidos') {
+        <mat-icon>chevron_right</mat-icon>
+        {{ path.startsWith('/pedidos/') ? 'Detalhes do pedido' : 'Página não encontrada' }}
+      }
+    }
+  </nav>
+</mat-toolbar>

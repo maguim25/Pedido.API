@@ -1,0 +1,7 @@
+<div [class.compacto]="compacto()">
+  <app-sidebar (navegar)="recolherNoCelular()" />
+  <section>
+    <app-header (alternar)="compacto.set(!compacto())" />
+    <main><router-outlet /></main>
+  </section>
+</div>

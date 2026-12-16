@@ -1,0 +1,11 @@
+:host {
+  max-width: 100%;
+}
+mat-button-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+mat-button-toggle {
+  flex: auto;
+  font-size: 13px;
+}

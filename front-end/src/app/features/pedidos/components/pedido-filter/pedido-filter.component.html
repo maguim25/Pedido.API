@@ -1,0 +1,11 @@
+<mat-button-toggle-group
+  aria-label="Filtrar por status"
+  [value]="atual()"
+  [disabled]="ocupado()"
+  [hideSingleSelectionIndicator]="true"
+  (change)="alterado.emit($event.value)"
+>
+  @for (opcao of opcoes; track opcao) {
+    <mat-button-toggle [value]="opcao">{{ opcao }}</mat-button-toggle>
+  }
+</mat-button-toggle-group>

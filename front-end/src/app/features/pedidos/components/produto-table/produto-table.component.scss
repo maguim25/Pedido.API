@@ -1,0 +1,7 @@
+:host {
+  display: block;
+  overflow: auto;
+}
+button:enabled {
+  color: var(--danger);
+}

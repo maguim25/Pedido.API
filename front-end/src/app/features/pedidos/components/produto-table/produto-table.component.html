@@ -1,0 +1,25 @@
+<table aria-label="Produtos" mat-table [dataSource]="produtos()">
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>Identificador do produto</th>
+    <td mat-cell *matCellDef="let p">{{ p.id }}</td>
+  </ng-container>
+  <ng-container matColumnDef="descricao">
+    <th mat-header-cell *matHeaderCellDef>Descrição</th>
+    <td mat-cell *matCellDef="let p">{{ p.descricao }}</td>
+  </ng-container>
+  <ng-container matColumnDef="acoes">
+    <th mat-header-cell *matHeaderCellDef>Ações</th>
+    <td mat-cell *matCellDef="let p">
+      <button
+        matIconButton
+        [attr.aria-label]="'Remover ' + p.descricao"
+        [disabled]="bloqueado()"
+        (click)="remover.emit(p.id)"
+      >
+        <mat-icon>delete_outline</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+  <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+  <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+</table>

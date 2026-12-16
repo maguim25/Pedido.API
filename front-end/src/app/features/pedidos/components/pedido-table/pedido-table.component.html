@@ -1,0 +1,29 @@
+<table aria-label="Pedidos" mat-table [dataSource]="pedidos()">
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>Identificador do pedido</th>
+    <td mat-cell *matCellDef="let p">{{ p.id }}</td>
+  </ng-container>
+  <ng-container matColumnDef="quantidade">
+    <th mat-header-cell *matHeaderCellDef>Qtd. de produtos</th>
+    <td mat-cell *matCellDef="let p">{{ p.produtos.length }}</td>
+  </ng-container>
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef>Status</th>
+    <td mat-cell *matCellDef="let p"><app-pedido-status [status]="p.status" /></td>
+  </ng-container>
+  <ng-container matColumnDef="acoes">
+    <th mat-header-cell *matHeaderCellDef>Ações</th>
+    <td mat-cell *matCellDef="let p">
+      <button
+        matButton
+        (click)="visualizar.emit(p.id)"
+        [attr.aria-label]="'Ver detalhes do pedido ' + p.id"
+      >
+        <mat-icon>visibility</mat-icon>
+        Detalhes
+      </button>
+    </td>
+  </ng-container>
+  <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+  <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+</table>

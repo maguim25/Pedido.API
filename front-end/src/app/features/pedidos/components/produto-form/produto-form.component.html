@@ -1,0 +1,11 @@
+<form [formGroup]="formulario" (ngSubmit)="!bloqueado() && adicionar.emit(descricao.value)">
+  <mat-form-field appearance="outline">
+    <mat-label>Descrição do produto</mat-label>
+    <input matInput [readonly]="bloqueado()" [formControl]="descricao" />
+    <mat-hint align="end">{{ descricao.value.length }} / 50 caracteres</mat-hint>
+  </mat-form-field>
+  <button type="submit" matButton="filled" [disabled]="bloqueado()">
+    <mat-icon>add</mat-icon>
+    Adicionar produto
+  </button>
+</form>

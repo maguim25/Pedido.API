@@ -1,0 +1,32 @@
+:host {
+  --largura: 230px;
+}
+.compacto {
+  --largura: 76px;
+}
+section {
+  margin-left: var(--largura);
+}
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: clamp(16px, 3.5vw, 56px);
+}
+@media (max-width: 799px) {
+  section {
+    margin: 0;
+  }
+  .compacto app-sidebar {
+    display: none;
+  }
+  main {
+    padding-top: 28px;
+  }
+  div:not(.compacto) section {
+    margin-left: 0;
+  }
+  div:not(.compacto) app-sidebar {
+    top: 68px;
+    box-shadow: 10px 20px 50px #081a3940;
+  }
+}

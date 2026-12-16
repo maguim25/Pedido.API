@@ -1,0 +1,49 @@
+@use './styles/variables';
+@use './styles/reset';
+@use './styles/theme';
+@import 'material-icons/iconfont/filled.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+h1 {
+  font-size: clamp(23px, 2.3vw, 32px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+.heading,
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.bar {
+  padding: var(--space);
+  border-bottom: 1px solid var(--line);
+}
+mat-card[appearance='outlined'] {
+  overflow: hidden;
+}
+table[mat-table] {
+  width: 100%;
+  white-space: nowrap;
+}
+.mat-mdc-header-row {
+  background: var(--canvas);
+}
+.mat-mdc-row:hover {
+  background: var(--canvas);
+}
+.mat-column-acoes {
+  text-align: right;
+}

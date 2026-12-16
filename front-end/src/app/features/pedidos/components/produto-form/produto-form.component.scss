@@ -1,0 +1,14 @@
+form {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: var(--space);
+  flex-wrap: wrap;
+}
+mat-form-field {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+button {
+  margin-top: 6px;
+}
